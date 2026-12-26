@@ -1,0 +1,204 @@
+{
+  "arms": [
+    "oracle",
+    "random",
+    "recency",
+    "similarity_bge",
+    "similarity_qwen3"
+  ],
+  "constants": {
+    "bm25": {
+      "b": 0.75,
+      "k1": 1.5,
+      "token_pattern": "[a-z0-9]+"
+    },
+    "bootstrap": {
+      "interval_percentiles": [
+        2.5,
+        97.5
+      ],
+      "resamples": 10000,
+      "seed": 20261126,
+      "seed_bm25": 20261127
+    },
+    "decision": {
+      "density": 8,
+      "g_high": 0.2,
+      "g_low": 0.05,
+      "g_reference": 0.1,
+      "horizon": 1024,
+      "k": 8,
+      "mix": "topical"
+    },
+    "infeasible_cells": [
+      [
+        16,
+        8,
+        "diffuse",
+        "aggregation"
+      ],
+      [
+        16,
+        8,
+        "diffuse",
+        "constraint"
+      ],
+      [
+        16,
+        8,
+        "diffuse",
+        "indirection"
+      ],
+      [
+        16,
+        8,
+        "topical",
+        "aggregation"
+      ],
+      [
+        16,
+        8,
+        "topical",
+        "constraint"
+      ],
+      [
+        16,
+        8,
+        "topical",
+        "indirection"
+      ]
+    ],
+    "ks": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "kv_bytes_per_token": 147456,
+    "max_length": 512,
+    "models": {
+      "bge": {
+        "dim": 768,
+        "pooling": "cls",
+        "query_prompt": "Represent this sentence for searching relevant passages: ",
+        "repo": "BAAI/bge-base-en-v1.5",
+        "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+      },
+      "fake": {
+        "dim": 16,
+        "pooling": "sha256",
+        "query_prompt": "fake-query: ",
+        "repo": "fake",
+        "revision": "none"
+      },
+      "qwen3": {
+        "dim": 1024,
+        "pooling": "last_token_left_padding",
+        "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+        "repo": "Qwen/Qwen3-Embedding-0.6B",
+        "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+      }
+    },
+    "noise_floor": 0.02,
+    "random_seed_format": "{master_seed}|{episode_id}|random",
+    "shard_rows": 20000,
+    "sufficiency_target": 0.9
+  },
+  "dataset_hashes": {
+    "1001": "adad1f88e3bafc4013bd10545e2908884d41a09ae5aa7508c22ef92064732df2",
+    "1002": "ca6cb00f9d46c6060fcd4826defb482d51c28dd42d45e56e2367723d3b2b7e59",
+    "1003": "5274a37a7ac3389c8fb6c216fa0bc3ee4c09ee83b3066b6e0ed8e8483b805db2",
+    "1004": "4eed3311b7aa5d41db29f27ea0b765d2101a27b298475ffd4d1cb04d2086519b",
+    "1005": "8c366b06c72c748bba6431ec9be0283da6d3c1e539b206709f775b06c6468a48"
+  },
+  "embeddings": {
+    "bge": {
+      "batch": 256,
+      "device": "cuda",
+      "dim": 768,
+      "dtype": "float32",
+      "harness_version": "1.1.0",
+      "items_list_hash": "9f5517726ce4d4138aa56d28f005322a02f190fdff2b946a29e97465867383b1",
+      "items_rows": 470574,
+      "items_sha256": "10e1bf9a8323bf299f6290ede6ce789a87757ad51e1dd41be9ec9077308b00f1",
+      "items_texts_per_second": 6868.432366430874,
+      "limit_texts": null,
+      "max_length": 512,
+      "model": "bge",
+      "model_load_seconds": 5.365769299998647,
+      "probe_only": false,
+      "queries_list_hash": "de9905ce6977e30030aa9d1942d811e930ca9940b6078c605a412c85a6b623cc",
+      "queries_rows": 9013,
+      "queries_sha256": "05ab38ccaf21bd4a810b5913dc862c4bde3f303169d2b911f98d877fe244e259",
+      "queries_texts_per_second": 5433.863854028807,
+      "query_prompt": "Represent this sentence for searching relevant passages: ",
+      "repo": "BAAI/bge-base-en-v1.5",
+      "revision": "BAAI/bge-base-en-v1.5@a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "seconds": 70.17124919989146,
+      "shard_rows": 20000,
+      "texts_computed_this_run": 479587,
+      "texts_per_second": 6834.522763501576,
+      "torch_version": "2.11.0+cu128",
+      "transformers_version": "5.17.0"
+    },
+    "qwen3": {
+      "batch": 256,
+      "device": "cuda",
+      "dim": 1024,
+      "dtype": "float32",
+      "harness_version": "1.1.0",
+      "items_list_hash": "9f5517726ce4d4138aa56d28f005322a02f190fdff2b946a29e97465867383b1",
+      "items_rows": 470574,
+      "items_sha256": "8dfa6cfabed30d53d9722454e0786b0770d93a0cfc5faaaace7f76b7befed5ae",
+      "items_texts_per_second": 1460.8939537733684,
+      "limit_texts": null,
+      "max_length": 512,
+      "model": "qwen3",
+      "model_load_seconds": 6.522645699995337,
+      "probe_only": false,
+      "queries_list_hash": "de9905ce6977e30030aa9d1942d811e930ca9940b6078c605a412c85a6b623cc",
+      "queries_rows": 9013,
+      "queries_sha256": "7718aae88b216c5d0b8652b8f210858814882020eb4e08cfb5e270801414bdb1",
+      "queries_texts_per_second": 901.8347068140283,
+      "query_prompt": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "repo": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "seconds": 332.10780050000176,
+      "shard_rows": 20000,
+      "texts_computed_this_run": 479587,
+      "texts_per_second": 1444.0702665759802,
+      "torch_version": "2.11.0+cu128",
+      "transformers_version": "5.17.0"
+    }
+  },
+  "environment": {
+    "numpy": "2.4.2",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9"
+  },
+  "harness_version": "1.1.0",
+  "sample": null,
+  "texts_manifest": {
+    "counts": {
+      "items": 470574,
+      "queries": 9013
+    },
+    "dataset_hashes": {
+      "1001": "adad1f88e3bafc4013bd10545e2908884d41a09ae5aa7508c22ef92064732df2",
+      "1002": "ca6cb00f9d46c6060fcd4826defb482d51c28dd42d45e56e2367723d3b2b7e59",
+      "1003": "5274a37a7ac3389c8fb6c216fa0bc3ee4c09ee83b3066b6e0ed8e8483b805db2",
+      "1004": "4eed3311b7aa5d41db29f27ea0b765d2101a27b298475ffd4d1cb04d2086519b",
+      "1005": "8c366b06c72c748bba6431ec9be0283da6d3c1e539b206709f775b06c6468a48"
+    },
+    "items_list_hash": "9f5517726ce4d4138aa56d28f005322a02f190fdff2b946a29e97465867383b1",
+    "queries_list_hash": "de9905ce6977e30030aa9d1942d811e930ca9940b6078c605a412c85a6b623cc",
+    "sample_per_cell": null,
+    "tokenizer": {
+      "add_special_tokens": false,
+      "model": "qwen3",
+      "revision": "Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    }
+  }
+}

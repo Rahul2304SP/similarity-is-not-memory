@@ -1,0 +1,5 @@
+{
+    "horizons": [16, 64],
+    "densities": [0],
+    "episodes_per_type_per_cell": 2
+}

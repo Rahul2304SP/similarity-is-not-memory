@@ -1,0 +1,6 @@
+{
+    "horizons": [16, 64, 256, 1024],
+    "densities": [2],
+    "filler_mixes": ["topical", "diffuse"],
+    "episodes_per_type_per_cell": 10
+}
